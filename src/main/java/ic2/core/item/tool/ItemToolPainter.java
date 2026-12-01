@@ -1,6 +1,7 @@
 package ic2.core.item.tool;
 
 import ic2.api.item.IBoxable;
+import ic2.api.tile.StainableBlock;
 import ic2.core.IC2;
 import ic2.core.ref.Ic2Items;
 import ic2.core.ref.Ic2SoundEvents;
@@ -11,6 +12,7 @@ import ic2.core.util.VanillaColorBlockId;
 import java.util.List;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -101,7 +103,7 @@ public class ItemToolPainter extends ItemToolCrafting implements IBoxable
 
 		BlockState state = world.getBlockState(pos);
 		Block block = state.getBlock();
-		if (this.colorBlock(world, pos, block, state, this.color))
+		if (this.colorBlock(world, pos, context.getClickedFace(), block, state, this.color))
 		{
 			boolean isDamaged = this.damagePainter(stack, player, hand, this.color);
 			if (world.isClientSide)
@@ -117,9 +119,13 @@ public class ItemToolPainter extends ItemToolCrafting implements IBoxable
 		}
 	}
 
-	private boolean colorBlock(Level world, BlockPos pos, Block block, BlockState state, Ic2Color color)
+	private boolean colorBlock(Level world, BlockPos pos, Direction side, Block block, BlockState state, Ic2Color color)
 	{
 		DyeColor newColor = color.dyeColor;
+		if (block instanceof StainableBlock stainable)
+		{
+			return stainable.setColor(world, pos, side, newColor);
+		}
 
 		for (Property<?> value : state.getValues().keySet())
 		{

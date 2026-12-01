@@ -1,7 +1,9 @@
 {
-  "variants": {
-    "": {
-      "model": "ic2:block/iron_scaffold"
+  "multipart": [
+    {
+      "apply": {
+        "model": "ic2:block/iron_scaffold"
+      }
     }
-  }
+  ]
 }

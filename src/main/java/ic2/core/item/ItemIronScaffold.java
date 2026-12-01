@@ -26,15 +26,18 @@ public class ItemIronScaffold extends ItemBlockIc2
 			return context;
 		}
 
+		Direction direction = context.isSecondaryUseActive()
+			? (context.isInside() ? context.getClickedFace().getOpposite() : context.getClickedFace())
+			: (context.getClickedFace() == Direction.UP ? context.getHorizontalDirection() : Direction.UP);
 		do
 		{
-			pos = pos.above();
+			pos = pos.relative(direction);
 		} while (world.isInWorldBounds(pos) && world.getBlockState(pos).is(getBlock()));
 
 		if (!world.isInWorldBounds(pos) || !world.getBlockState(pos).canBeReplaced(context))
 		{
 			return null;
 		}
-		return BlockPlaceContext.at(context, pos, Direction.UP);
+		return BlockPlaceContext.at(context, pos, direction);
 	}
 }

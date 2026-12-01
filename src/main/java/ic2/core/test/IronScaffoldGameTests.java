@@ -71,4 +71,48 @@ public class IronScaffoldGameTests
 		}
 		helper.succeed();
 	}
+
+	@GameTest(template = "iron_scaffold_support_test", timeoutTicks = 80)
+	public static void placementLimitAndRemoval(GameTestHelper helper)
+	{
+		BlockPos base = new BlockPos(2, 1, 2);
+		helper.setBlock(base.below(), Blocks.STONE);
+		helper.setBlock(base, Ic2Blocks.IRON_SCAFFOLD);
+		FakePlayer player = FakePlayerFactory.getMinecraft(helper.getLevel());
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Ic2Items.IRON_SCAFFOLD, 16));
+		for (int x = 1; x <= 12; x++)
+		{
+			placeScaffold(helper, player, base.east(x));
+			helper.assertBlockPresent(Ic2Blocks.IRON_SCAFFOLD, base.east(x));
+		}
+		placeScaffold(helper, player, base.east(13));
+		helper.assertBlockNotPresent(Ic2Blocks.IRON_SCAFFOLD, base.east(13));
+		if (player.getItemInHand(InteractionHand.MAIN_HAND).getCount() != 4)
+		{
+			helper.fail("Only the twelve successful placements should consume scaffolds");
+		}
+		helper.destroyBlock(base);
+		helper.runAfterDelay(20, () -> {
+			for (int x = 1; x <= 12; x++)
+			{
+				helper.assertBlockPresent(Ic2Blocks.IRON_SCAFFOLD, base.east(x));
+			}
+			placeScaffold(helper, player, base.east(3).north());
+			placeScaffold(helper, player, base.east(3).above());
+			helper.assertBlockNotPresent(Ic2Blocks.IRON_SCAFFOLD, base.east(3).north());
+			helper.assertBlockNotPresent(Ic2Blocks.IRON_SCAFFOLD, base.east(3).above());
+			if (player.getItemInHand(InteractionHand.MAIN_HAND).getCount() != 4)
+			{
+				helper.fail("Placements against unsupported scaffolds must not consume items");
+			}
+			helper.succeed();
+		});
+	}
+
+	private static void placeScaffold(GameTestHelper helper, FakePlayer player, BlockPos pos)
+	{
+		BlockPos absolute = helper.absolutePos(pos);
+		BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(absolute), Direction.UP, absolute, false);
+		Ic2Items.IRON_SCAFFOLD.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
+	}
 }

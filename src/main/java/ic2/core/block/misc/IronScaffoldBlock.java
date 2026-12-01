@@ -1,6 +1,7 @@
 package ic2.core.block.misc;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -11,7 +12,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-// shortcut: scaffolds do not collapse without support, add stability rules when matching IC2 structural behavior.
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Queue;
+
 public class IronScaffoldBlock extends Block
 {
 	private static final VoxelShape FRAME = Shapes.or(
@@ -22,6 +27,51 @@ public class IronScaffoldBlock extends Block
 	public IronScaffoldBlock(Properties properties)
 	{
 		super(properties);
+	}
+
+
+	@Override
+	public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos)
+	{
+		Map<BlockPos, Integer> distances = new HashMap<>();
+		Queue<BlockPos> pending = new ArrayDeque<>();
+		distances.put(pos, 0);
+		pending.add(pos);
+		while (!pending.isEmpty())
+		{
+			BlockPos current = pending.remove();
+			int distance = distances.get(current);
+			BlockPos below = current.below();
+			BlockState support = world.getBlockState(below);
+			if (support.is(this))
+			{
+				addSupport(below, distance, distances, pending);
+			} else if (support.isFaceSturdy(world, below, Direction.UP))
+			{
+				return true;
+			}
+			if (distance < 12)
+			{
+				for (Direction direction : Direction.Plane.HORIZONTAL)
+				{
+					BlockPos neighbor = current.relative(direction);
+					if (world.getBlockState(neighbor).is(this))
+					{
+						addSupport(neighbor, distance + 1, distances, pending);
+					}
+				}
+			}
+		}
+		return false;
+	}
+
+	private static void addSupport(BlockPos pos, int distance, Map<BlockPos, Integer> distances, Queue<BlockPos> pending)
+	{
+		if (distance < distances.getOrDefault(pos, 13))
+		{
+			distances.put(pos, distance);
+			pending.add(pos);
+		}
 	}
 
 	@Override

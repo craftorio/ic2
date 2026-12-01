@@ -129,6 +129,7 @@ public final class Ic2Items
 	public static final Item RUBBER_STAIRS = register("rubber_stairs", new ItemBlockIc2(Ic2Blocks.RUBBER_STAIRS, new Properties()));
 	public static final Item RUBBER_TRAPDOOR = register("rubber_trapdoor", new ItemBlockIc2(Ic2Blocks.RUBBER_TRAPDOOR, new Properties()));
 	public static final Item MINING_PIPE = register("mining_pipe", new ItemBlockIc2(Ic2Blocks.MINING_PIPE, new Properties()));
+	public static final Item IRON_SCAFFOLD = register("iron_scaffold", new ItemIronScaffold(Ic2Blocks.IRON_SCAFFOLD, new Properties()));
 	public static final Item IRON_FENCE = register("iron_fence", new ItemBlockIc2(Ic2Blocks.IRON_FENCE, new Properties()));
 	public static final Item RESIN_SHEET = register("resin_sheet", new ItemBlockIc2(Ic2Blocks.RESIN_SHEET, new Properties()));
 	public static final Item RUBBER_SHEET = register("rubber_sheet", new ItemBlockIc2(Ic2Blocks.RUBBER_SHEET, new Properties()));
@@ -679,6 +680,7 @@ public final class Ic2Items
 		addToCreativeTab(Ic2ItemGroupType.GENERAL, () -> IRIDIUM_STORAGE_BOX);
 		addToCreativeTab(Ic2ItemGroupType.GENERAL, () -> IRIDIUM_TANK);
 		addToCreativeTab(Ic2ItemGroupType.GENERAL, () -> IRON_FENCE);
+		addToCreativeTab(Ic2ItemGroupType.GENERAL, () -> IRON_SCAFFOLD);
 		addToCreativeTab(Ic2ItemGroupType.GENERAL, () -> IRON_STORAGE_BOX);
 		addToCreativeTab(Ic2ItemGroupType.GENERAL, () -> IRON_TANK);
 		addToCreativeTab(Ic2ItemGroupType.GENERAL, () -> LEAD_BLOCK);

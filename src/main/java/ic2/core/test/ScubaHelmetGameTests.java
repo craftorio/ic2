@@ -7,7 +7,9 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.common.util.FakePlayerFactory;
@@ -60,6 +62,20 @@ public class ScubaHelmetGameTests
 		player.setAirSupply(threshold);
 		item.onInventoryTick(helmet, helper.getLevel(), player, 39, 0);
 		helper.assertTrue(player.getAirSupply() == threshold && player.getInventory().getItem(0).is(Ic2Items.AIR_CELL), "helmet must be worn");
+
+		player.setItemSlot(EquipmentSlot.HEAD, helmet);
+		for (int i = 0; i < player.getInventory().items.size(); i++)
+		{
+			player.getInventory().setItem(i, new ItemStack(Items.STONE, 64));
+		}
+		player.getInventory().setItem(0, new ItemStack(Ic2Items.AIR_CELL, 2));
+		player.setAirSupply(threshold);
+		item.onInventoryTick(helmet, helper.getLevel(), player, 39, 0);
+		helper.assertTrue(player.getAirSupply() == player.getMaxAirSupply(), "air must refill when inventory is full");
+		helper.assertTrue(player.getInventory().getItem(0).getCount() == 1, "one air cell must be consumed when inventory is full");
+		helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(3),
+			entity -> entity.getItem().is(Ic2Items.EMPTY_CELL) && entity.getItem().getCount() == 1).size() == 1,
+			"one empty cell must drop near the player when inventory is full");
 		player.getInventory().clearContent();
 		helper.succeed();
 	}

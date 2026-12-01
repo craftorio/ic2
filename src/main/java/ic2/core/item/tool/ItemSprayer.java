@@ -53,6 +53,7 @@ public class ItemSprayer extends Item implements StandardFluidItem, IBoxable
 		{
 			case ANY -> world.getBlockState(pos).canBeReplaced();
 			case SCAFFOLD -> world.getBlockState(pos).is(Blocks.SCAFFOLDING);
+			case IRON_SCAFFOLD -> world.getBlockState(pos).is(Ic2Blocks.IRON_SCAFFOLD);
 			case CABLE -> world.getBlockState(pos).getBlock() instanceof CableBlock;
 		};
 	}
@@ -155,6 +156,9 @@ public class ItemSprayer extends Item implements StandardFluidItem, IBoxable
 		if (state.is(Blocks.SCAFFOLDING))
 		{
 			target = Target.SCAFFOLD;
+		} else if (state.is(Ic2Blocks.IRON_SCAFFOLD))
+		{
+			target = Target.IRON_SCAFFOLD;
 		} else if (state.getBlock() instanceof CableBlock)
 		{
 			target = Target.CABLE;
@@ -221,7 +225,13 @@ public class ItemSprayer extends Item implements StandardFluidItem, IBoxable
 		for (BlockPos targetPos : positions)
 		{
 			BlockState state = world.getBlockState(targetPos);
-			if (state.is(Blocks.SCAFFOLDING))
+			if (target == Target.IRON_SCAFFOLD)
+			{
+				if (!state.is(Ic2Blocks.IRON_SCAFFOLD) || !world.setBlockAndUpdate(targetPos, Ic2Blocks.FOAM.defaultBlockState().setValue(FoamBlock.typeProperty, FoamBlock.FoamType.reinforced)))
+				{
+					failedPlacements++;
+				}
+			} else if (state.is(Blocks.SCAFFOLDING))
 			{
 				world.destroyBlock(targetPos, true);
 				world.setBlockAndUpdate(targetPos, Ic2Blocks.FOAM.defaultBlockState().setValue(FoamBlock.typeProperty, FoamBlock.FoamType.normal));
@@ -255,6 +265,7 @@ public class ItemSprayer extends Item implements StandardFluidItem, IBoxable
 	{
 		ANY,
 		SCAFFOLD,
+		IRON_SCAFFOLD,
 		CABLE
 	}
 }

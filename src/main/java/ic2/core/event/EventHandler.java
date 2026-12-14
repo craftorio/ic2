@@ -34,6 +34,7 @@ import ic2.core.item.armor.jetpack.JetpackAttachmentRecipe;
 import ic2.core.item.armor.jetpack.JetpackHandler;
 import ic2.core.item.armor.ItemArmorNanoSuit;
 import ic2.core.item.armor.ItemArmorQuantumSuit;
+import ic2.core.recipe.ScrapboxRecipeManager;
 import ic2.core.recipe.input.RecipeInputFactory;
 import ic2.core.ref.Ic2BlockTags;
 import ic2.core.ref.Ic2BoatTypes;
@@ -89,6 +90,7 @@ public final class EventHandler
 		MainConfig.load();
 		CoreAccessImpl.init();
 		Recipes.inputFactory = new RecipeInputFactory();
+		ScrapboxRecipeManager.setup();
 		EnergyNet.instance = EnergyNetGlobal.create();
 		ElectricItem.manager = new GatewayElectricItemManager();
 		ElectricItem.rawManager = new ElectricItemManager();
@@ -113,6 +115,7 @@ public final class EventHandler
 	public static void onInit()
 	{
 		MainConfig.ignoreInvalidRecipes = IC2Config.recipes.ignoreInvalidRecipes.get();
+		ScrapboxRecipeManager.load();
 		TileEntityMatter.init();
 		TileEntitySemifluidGenerator.init();
 		TileEntityFluidHeatGenerator.init();

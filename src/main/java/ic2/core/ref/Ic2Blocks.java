@@ -79,9 +79,9 @@ import ic2.core.block.machine.tileentity.TileEntityTesla;
 import ic2.core.block.machine.tileentity.TileEntityWeightedFluidDistributor;
 import ic2.core.block.machine.tileentity.TileEntityWeightedItemDistributor;
 import ic2.core.block.misc.FoamBlock;
-import ic2.core.block.misc.IronScaffoldBlock;
 import ic2.core.block.misc.RubberLogBlock;
 import ic2.core.block.misc.RubberWoodBlock;
+import ic2.core.block.misc.ScaffoldBlock;
 import ic2.core.block.misc.WallBlock;
 import ic2.core.block.personal.TileEntityEnergyOMat;
 import ic2.core.block.personal.TileEntityPersonalChest;
@@ -207,7 +207,8 @@ public final class Ic2Blocks
 	public static final Block RUBBER_TRAPDOOR = register("rubber_trapdoor", new TrapDoorBlock(Properties.of().mapColor(MapColor.PODZOL).strength(3.0F).sound(SoundType.WOOD).noOcclusion().isValidSpawn(Ic2Blocks::never), BlockSetType.OAK)
 	{
 	});
-	public static final Block IRON_SCAFFOLD = register("iron_scaffold", new IronScaffoldBlock(Properties.of().strength(2.0F, 10.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+	public static final Block IRON_SCAFFOLD = register("iron_scaffold", new ScaffoldBlock(Properties.of().strength(0.8F, 6.0F).requiresCorrectToolForDrops().randomTicks().sound(SoundType.METAL).noOcclusion(), 5));
+	public static final Block REINFORCED_IRON_SCAFFOLD = register("reinforced_iron_scaffold", new ScaffoldBlock(Properties.of().strength(1.0F, 8.0F).requiresCorrectToolForDrops().randomTicks().sound(SoundType.METAL).noOcclusion(), 12));
 	public static final Block IRON_FENCE = register("iron_fence", new Ic2FenceBlock(Properties.of().strength(5.0F, 10.0F), true));
 	public static final Block RESIN_SHEET = register("resin_sheet", new Ic2SheetBlock(Properties.of().strength(1.6F, 0.5F)));
 	public static final Block RUBBER_SHEET = register("rubber_sheet", new Ic2SheetBlock(Properties.of().strength(0.8F, 2.0F)));

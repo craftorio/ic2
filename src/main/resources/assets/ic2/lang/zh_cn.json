@@ -200,6 +200,7 @@
   "block.ic2.iron_cable": "高压导线",
   "block.ic2.iron_fence": "铁栅栏",
   "block.ic2.iron_scaffold": "铁脚手架",
+  "block.ic2.reinforced_iron_scaffold": "强化铁脚手架",
   "block.ic2.iron_furnace": "铁炉",
   "block.ic2.iron_storage_box": "铁质储物箱",
   "block.ic2.iron_tank": "铁质流体储存器",

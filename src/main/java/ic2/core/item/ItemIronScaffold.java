@@ -1,5 +1,6 @@
 package ic2.core.item;
 
+import ic2.core.block.misc.ScaffoldBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -21,7 +22,7 @@ public class ItemIronScaffold extends ItemBlockIc2
 	{
 		Level world = context.getLevel();
 		BlockPos pos = context.getClickedPos();
-		if (!world.getBlockState(pos).is(getBlock()))
+		if (!(world.getBlockState(pos).getBlock() instanceof ScaffoldBlock))
 		{
 			return context;
 		}
@@ -32,7 +33,7 @@ public class ItemIronScaffold extends ItemBlockIc2
 		do
 		{
 			pos = pos.relative(direction);
-		} while (world.isInWorldBounds(pos) && world.getBlockState(pos).is(getBlock()));
+		} while (world.isInWorldBounds(pos) && world.getBlockState(pos).getBlock() instanceof ScaffoldBlock);
 
 		if (!world.isInWorldBounds(pos) || !world.getBlockState(pos).canBeReplaced(context))
 		{

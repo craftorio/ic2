@@ -156,6 +156,8 @@ public final class SideProxyClient implements SideProxy
 		envProxy.registerColorProvider((state, world, post, tintIndex) -> 6723908, Ic2Blocks.RUBBER_LEAVES);
 		envProxy.registerColorProvider((var1, var2) -> 6723908, Ic2Items.RUBBER_LEAVES);
 		envProxy.registerBlockLayer(RenderType.cutoutMipped(), Ic2Blocks.FOAM);
+		envProxy.registerBlockLayer(RenderType.cutoutMipped(), Ic2Blocks.IRON_SCAFFOLD);
+		envProxy.registerBlockLayer(RenderType.cutoutMipped(), Ic2Blocks.REINFORCED_IRON_SCAFFOLD);
 		envProxy.registerBlockLayer(RenderType.cutoutMipped(), Ic2Blocks.REINFORCED_GLASS);
 		envProxy.registerBlockLayer(RenderType.cutoutMipped(), Ic2Blocks.REINFORCED_DOOR);
 		envProxy.registerBlockLayer(RenderType.cutoutMipped(), Ic2Blocks.COPPER_CABLE);

@@ -3,6 +3,7 @@ package ic2.core.item.tool;
 import ic2.api.item.IBoxable;
 import ic2.core.IC2;
 import ic2.core.block.misc.FoamBlock;
+import ic2.core.block.misc.ScaffoldBlock;
 import ic2.core.block.wiring.AbstractCableBlock;
 import ic2.core.block.wiring.CableBlock;
 import ic2.core.block.wiring.CableFoam;
@@ -31,6 +32,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
@@ -53,6 +55,7 @@ public class ItemSprayer extends Item implements StandardFluidItem, IBoxable
 		{
 			case ANY -> world.getBlockState(pos).canBeReplaced();
 			case SCAFFOLD -> world.getBlockState(pos).is(Blocks.SCAFFOLDING);
+			case IRON_SCAFFOLD -> world.getBlockState(pos).getBlock() instanceof ScaffoldBlock;
 			case CABLE -> world.getBlockState(pos).getBlock() instanceof CableBlock;
 		};
 	}
@@ -155,6 +158,9 @@ public class ItemSprayer extends Item implements StandardFluidItem, IBoxable
 		if (state.is(Blocks.SCAFFOLDING))
 		{
 			target = Target.SCAFFOLD;
+		} else if (state.getBlock() instanceof ScaffoldBlock)
+		{
+			target = Target.IRON_SCAFFOLD;
 		} else if (state.getBlock() instanceof CableBlock)
 		{
 			target = Target.CABLE;
@@ -216,6 +222,12 @@ public class ItemSprayer extends Item implements StandardFluidItem, IBoxable
 		}
 
 		toCheck.clear();
+		if (target == Target.IRON_SCAFFOLD)
+		{
+			foamIronScaffolds(world, positions);
+			return positions.size();
+		}
+
 		int failedPlacements = 0;
 
 		for (BlockPos targetPos : positions)
@@ -239,6 +251,25 @@ public class ItemSprayer extends Item implements StandardFluidItem, IBoxable
 		return positions.size() - failedPlacements;
 	}
 
+	private static void foamIronScaffolds(Level world, Set<BlockPos> positions)
+	{
+		BlockState foam = Ic2Blocks.FOAM.defaultBlockState().setValue(FoamBlock.typeProperty, FoamBlock.FoamType.reinforced);
+		for (BlockPos pos : positions)
+		{
+			if (world.getBlockState(pos).is(Ic2Blocks.REINFORCED_IRON_SCAFFOLD))
+			{
+				Block.popResource(world, pos, new ItemStack(Ic2Items.IRON_FENCE));
+			}
+			world.setBlock(pos, foam, Block.UPDATE_CLIENTS);
+		}
+
+		// Notify only after everything is foamed, otherwise the remaining scaffolds would collapse while being sprayed.
+		for (BlockPos pos : positions)
+		{
+			world.updateNeighborsAt(pos, Ic2Blocks.FOAM);
+		}
+	}
+
 	private int getMaxFoamBlocks(ItemStack stack)
 	{
 		CompoundTag nbtData = StackUtil.getOrCreateNbtData(stack);
@@ -255,6 +286,7 @@ public class ItemSprayer extends Item implements StandardFluidItem, IBoxable
 	{
 		ANY,
 		SCAFFOLD,
+		IRON_SCAFFOLD,
 		CABLE
 	}
 }
